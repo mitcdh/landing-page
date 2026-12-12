@@ -1,0 +1,16 @@
+{
+  "worktree": {
+    "setup": "if [ -n \"$FIRST_MATE_RUNNER_ENABLED\" ]; then first-mate-runner build; fi"
+  },
+  "scripts": {
+    "runner-build": {
+      "command": "first-mate-runner build"
+    },
+    "runner-preview": {
+      "command": "first-mate-runner preview --port 8080"
+    },
+    "runner-clean": {
+      "command": "first-mate-runner clean"
+    }
+  }
+}

@@ -47,6 +47,17 @@ The deployable site is written to `dist/`. The build:
 
 Source photographs are never modified by the production build.
 
+## Container preview
+
+The Containerfile installs the locked dependencies, builds the site, and serves the contents of `dist/` on port 8080 as an unprivileged Nginx user. To preview a local build with Podman:
+
+```sh
+podman build -t localhost/landing-page-preview .
+podman run --rm -p 127.0.0.1:8080:8080 localhost/landing-page-preview
+```
+
+In a First Mate workspace with its runner enabled, Paseo builds the checked-out commit on worktree creation. The `runner-preview` project script prints the URL for browser checks. Run `runner-clean` once the evidence is collected.
+
 ## Cloudflare Pages
 
 Use these project settings:
